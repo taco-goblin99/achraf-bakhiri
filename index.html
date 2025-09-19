@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<title>المارد الخاص 🔮</title>
+<style>
+  body {
+    font-family: Tahoma, Arial;
+    text-align: center;
+    background: linear-gradient(to bottom, #f0f8ff, #aee1f9);
+    padding: 20px;
+  }
+  h1 { color: #003366; }
+  button {
+    margin: 5px;
+    padding: 10px 20px;
+    font-size: 16px;
+    cursor: pointer;
+  }
+  #result img {
+    border: 3px solid #003366;
+    border-radius: 10px;
+    margin-top: 20px;
+    width: 300px;
+  }
+</style>
+</head>
+<body>
+
+<h1>المارد الخاص 🔮</h1>
+<p>جاوب على الأسئلة التالية...</p>
+
+<div id="questions"></div>
+
+<div id="result" style="display:none;">
+  <h2>عرفت الشخصية 😎</h2>
+  <img src="copito.png" alt="الشخصية">
+</div>
+
+<script>
+let q = 0;
+const questions = [
+  "هل ترتدي الشخصية ملابس نسائية؟",
+  "هل الشخصية ذكر؟",
+  "هل الشخصية عربية؟",
+  "هل الشخصية من أصول مغربية؟",
+  "هل الشخصية يوتيوبر؟",
+  "هل الشخصية تحب فريق برشلونة؟",
+  "هل الشخصية تحب ڤيني و حاقدة على كيليان مبابي؟",
+  "هل الشخصية قصيرة و تتظاهر بأنها طويلة؟",
+  "هل الشخصية معروفة بمؤخرتها الكبيرة و الجذابة؟"
+];
+
+function showQuestion() {
+  if (q < questions.length) {
+    document.getElementById("questions").innerHTML =
+      "<p><b>السؤال " + (q+1) + ":</b> " + questions[q] + "</p>" +
+      '<button onclick="nextQuestion()">نعم</button>' +
+      '<button onclick="nextQuestion()">لا</button>' +
+      '<button onclick="nextQuestion()">ربما</button>';
+  } else {
+    document.getElementById("questions").style.display = "none";
+    document.getElementById("result").style.display = "block";
+  }
+}
+
+function nextQuestion() {
+  q++;
+  showQuestion();
+}
+
+showQuestion();
+</script>
+
+</body>
+</html>
